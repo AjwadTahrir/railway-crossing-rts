@@ -4,7 +4,7 @@ WIF3008 Real-Time Systems group project, Semester 1 2026/27, Group 18.
  
 A simulated railway crossing controller on one ESP32-C3, using FreeRTOS in Wokwi. When a train is detected, the system must command the gate closed and switch the warning lights on within **50 ms**.
  
-- **Wokwi project:** TODO: add link
+- **Wokwi project:**[add link](https://wokwi.com/projects/484488228640338945)
 - **Submitted version:** TODO: add commit or tag
  
 ## Tasks
