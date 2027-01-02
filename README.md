@@ -65,6 +65,21 @@ Each line is `time_us,event,task,job`. Times are in microseconds from the start 
 - Response time = `FIN` - `REL`. Start delay = `START` - `REL`.
 - Lines are in the order they were recorded, so a `REL` line can appear after later times.
 - `lost=0` in the first log line means that no log records were lost.
+
+## Analysing the logs
+
+`tools/analyze_log.py` reads the raw logs and computes start delay, response time and deadline outcome for every job, the urgent and routine end-to-end times, preemptions, and a response-time analysis bound for each task. It needs Python 3; `--plot` also needs matplotlib.
+
+```sh
+python3 tools/analyze_log.py logs/part2-normal.txt logs/part2-stress.txt --md   # results table
+python3 tools/analyze_log.py logs/part2-normal.txt --window 0 55               # trace of the Part 1 case
+python3 tools/analyze_log.py logs/part2-normal.txt logs/part2-stress.txt --plot response.png
+python3 tools/analyze_log.py logs/part2-normal.txt --csv normal-jobs.csv        # one row per job
+```
+
+- The task table is the one above. StatusReporter's CPU time is read from the log header, so the stress log is analysed with 80 ms.
+- A job is a miss if it finishes after its deadline or is still unfinished at the deadline. TrainSensor, Link and GateCtrl are judged through the urgent end-to-end time.
+- For Part 3, give it the FIFO and urgent-first logs together. It prints the delivery order and each message's end-to-end time under both policies, side by side.
  
 ## Part 2 results
  
